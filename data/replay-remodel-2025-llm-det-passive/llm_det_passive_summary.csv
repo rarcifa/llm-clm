@@ -1,0 +1,4 @@
+policy,terminalCapitalUsd,cumulativeReturnPct,totalFeesUsd,totalGasUsd,totalSlippageUsd,rebalances,annualizedReturnPct,sharpeRatio,sortinoRatio,maxDrawdown
+llm_orchestrated,22387.84,11.9392,9238.61,974.60,624.46,679,11.9406,0.303712,0.312595,0.402975
+deterministic_boundary,18974.08,-5.1296,7508.87,3283.42,1404.98,1539,-5.1302,-0.136840,-0.148617,0.437518
+passive_50_50,18841.83,-5.7908,0.00,0.00,0.00,0,-5.7915,-0.173735,-0.218557,0.324570

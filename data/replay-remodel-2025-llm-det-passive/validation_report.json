@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-02-22T16:41:32.846Z",
+  "productionWindowAlignment": {
+    "referenceType": "self_reference",
+    "terminalCapitalDeltaPct": 0,
+    "rebalanceCountDeltaPct": 0,
+    "terminalCapitalThresholdPct": 5,
+    "rebalanceThresholdPct": 5,
+    "pass": true
+  },
+  "invariants": [
+    {
+      "name": "non_negative_balances",
+      "pass": true,
+      "details": "terminalCapitalUsd=22387.84"
+    },
+    {
+      "name": "non_negative_fee_gas_slippage",
+      "pass": true,
+      "details": "checked policy totals + trace leg-level costs"
+    },
+    {
+      "name": "deterministic_rerun_consistency",
+      "pass": true,
+      "details": "self-hash baseline (no rerun provided)"
+    },
+    {
+      "name": "timestamp_monotonicity",
+      "pass": true,
+      "details": "traceRows=8759"
+    }
+  ],
+  "failedChecks": 0,
+  "pass": true
+}

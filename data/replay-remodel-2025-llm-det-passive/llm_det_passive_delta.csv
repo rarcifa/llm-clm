@@ -1,0 +1,4 @@
+comparison,terminalCapitalUsdDelta,cumulativeReturnPctDelta,totalFeesUsdDelta,totalGasUsdDelta,totalSlippageUsdDelta,rebalancesDelta,sharpeDelta,sortinoDelta
+llm_minus_deterministic,3413.76,17.0688,1729.74,-2308.82,-780.52,-860,0.440551,0.461212
+llm_minus_passive,3546.01,17.7301,9238.61,974.60,624.46,679,0.477446,0.531153
+deterministic_minus_passive,132.25,0.6612,7508.87,3283.42,1404.98,1539,0.036895,0.069940

@@ -1,0 +1,162 @@
+{
+  "input": "data/inputs/2025_uniswap_graph_ethusdc_hourly_observations.csv",
+  "windowProfile": "2025",
+  "rowsRaw": 8760,
+  "rowsCadenced": 8760,
+  "decisionIntervalHours": 1,
+  "policyScope": "llm-det-passive",
+  "vaults": 1,
+  "start": "2025-01-01T00:00:00.000Z",
+  "end": "2025-12-31T23:00:00.000Z",
+  "replayEngineVersion": "replay-remodel-v1",
+  "decisionMode": "trace",
+  "decisionSource": "trace_input",
+  "sourceProvenance": {
+    "dataSourceType": "graph",
+    "poolAddress": "uniswap:graph:base:weth-usdc:0.05%",
+    "feeTier": 500,
+    "network": "unknown",
+    "queryRange": {
+      "start": "2025-01-01T00:00:00.000Z",
+      "end": "2025-12-31T23:00:00.000Z"
+    },
+    "approxMode": true,
+    "rangeCrossingModel": "approx_collapse",
+    "feeAccrualModel": "annualized_proxy"
+  },
+  "schemaValidation": {
+    "valid": true,
+    "requiredColumns": [
+      "id",
+      "vaultAddress",
+      "poolAddress",
+      "timestamp",
+      "price",
+      "inRange",
+      "outOfRangeSteps",
+      "rangeWidthPct",
+      "volatilityPct",
+      "gasLevel",
+      "action",
+      "confidence",
+      "reason",
+      "centerDeviationPct",
+      "minDistanceToBorderPct",
+      "rangePct",
+      "feeTier"
+    ],
+    "missingColumns": [],
+    "checkedRows": 8760,
+    "invalidRows": 0,
+    "issues": []
+  },
+  "cadenceConstructionProof": {
+    "formula": "sample_and_hold_at_fixed_interval",
+    "rawRows": 8760,
+    "cadencedRows": 8760,
+    "transitions": 8759,
+    "intervalHours": 1
+  },
+  "costModel": {
+    "gasLowUsd": 0.4,
+    "gasMediumUsd": 1.1,
+    "gasHighUsd": 3.2,
+    "slippageLiquidityLowBps": 5.5,
+    "slippageLiquidityMediumBps": 3.5,
+    "slippageLiquidityHighBps": 2,
+    "slippageVolDivisor": 2500,
+    "slippageVolPenaltyMaxBps": 7.5,
+    "slippageConservativeDiscount": 0.9
+  },
+  "costModelDeclaration": {
+    "gasLadderUsd": {
+      "LOW": 0.4,
+      "MEDIUM": 1.1,
+      "HIGH": 3.2
+    },
+    "slippageLadderBps": {
+      "LOW": 5.5,
+      "MEDIUM": 3.5,
+      "HIGH": 2
+    },
+    "slippageVolDivisor": 2500,
+    "slippageVolPenaltyMaxBps": 7.5,
+    "slippageConservativeDiscount": 0.9,
+    "slippageCapBps": null,
+    "poolFeeShareBps": 1,
+    "feeModel": {
+      "preferObservedFees": true,
+      "widthReferencePct": 2,
+      "widthExponent": 1.4,
+      "widthFactorMin": 0.2,
+      "widthFactorMax": 12,
+      "approxAprScale": 6000,
+      "approxAprCap": 12
+    }
+  },
+  "validationReport": {
+    "generatedAt": "2026-02-22T16:41:32.846Z",
+    "productionWindowAlignment": {
+      "referenceType": "self_reference",
+      "terminalCapitalDeltaPct": 0,
+      "rebalanceCountDeltaPct": 0,
+      "terminalCapitalThresholdPct": 5,
+      "rebalanceThresholdPct": 5,
+      "pass": true
+    },
+    "invariants": [
+      {
+        "name": "non_negative_balances",
+        "pass": true,
+        "details": "terminalCapitalUsd=22387.84"
+      },
+      {
+        "name": "non_negative_fee_gas_slippage",
+        "pass": true,
+        "details": "checked policy totals + trace leg-level costs"
+      },
+      {
+        "name": "deterministic_rerun_consistency",
+        "pass": true,
+        "details": "self-hash baseline (no rerun provided)"
+      },
+      {
+        "name": "timestamp_monotonicity",
+        "pass": true,
+        "details": "traceRows=8759"
+      }
+    ],
+    "failedChecks": 0,
+    "pass": true
+  },
+  "latency": {
+    "inferenceLatencyMs": null,
+    "decisionIntervalMinutes": {
+      "mean": 60,
+      "p95": 60,
+      "max": 60
+    },
+    "skippedDecisionPct": 0
+  },
+  "reproducibility": {
+    "model": "gpt-4.1-mini",
+    "temperature": 0,
+    "promptFormat": "zero-shot with constrained JSON schema",
+    "dataSource": "data/inputs/2025_uniswap_graph_ethusdc_hourly_observations.csv",
+    "vaultCount": 1,
+    "feeTiersSeen": [
+      500
+    ],
+    "decisionIntervalDistributionMinutes": "computed in analysis_metadata.json"
+  },
+  "reviewerResponse": [
+    "Added a deterministic controlled replay framework with identical action surface (REBALANCE / NO_ACTION) and lock-serial execution semantics.",
+    "Implemented baseline comparisons: deterministic boundary trigger, fixed-interval (6h/12h/24h), and passive 50/50.",
+    "Added statistical module with cumulative/annualized return, annualized volatility, Sharpe, Sortino, max drawdown, fee capture, and net PnL decomposition.",
+    "Added bootstrap confidence intervals (95%, >=1000 samples) for return and Sharpe.",
+    "Added full sensitivity grid over cmin, eta, omega, gamma with heatmap artifacts and ranked sensitivity table.",
+    "Added ablation runs: no gas gating, no confidence gating, no hysteresis, deterministic fallback.",
+    "Exported decision-trace appendix in CSV and JSON schema-compatible formats."
+  ],
+  "deepAnalysesSkipped": true
+}

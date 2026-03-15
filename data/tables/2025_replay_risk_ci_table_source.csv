@@ -1,0 +1,4 @@
+policy,bootstrapReturnCI95LowPct,bootstrapReturnCI95HighPct,bootstrapSharpeCI95Low,bootstrapSharpeCI95High
+llm_orchestrated,-49.9475,142.0794,-1.233330,3.682507
+deterministic_boundary,-56.1077,98.5093,-1.480957,2.699495
+passive_50_50,-52.2165,85.8268,-1.525413,2.607122

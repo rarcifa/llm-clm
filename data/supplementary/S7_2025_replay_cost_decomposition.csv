@@ -1,0 +1,4 @@
+policy,policyLabel,feesUsd,gasUsd,slippageUsd
+llm_orchestrated,LLM,9238.61,974.6,624.46
+deterministic_boundary,Deterministic,7508.87,3283.42,1404.98
+passive_50_50,Passive,0,0,0
